@@ -34,18 +34,18 @@ export class ProductService {
   }
 
   async createProduct({ body }: { body: CreateProductDto }) {
-    // FRAGILE LOGIC: We don't check if name already exists, allowing duplicates
-    const product = await this.prismaService.product.create({
-      data: {
-        name: body.name,
-        description: body.description,
-        price: body.price,
-        stock: body.stock,
-      },
-    });
+        // FRAGILE LOGIC: We don't check if name already exists, allowing duplicates
+        const product = await this.prismaService.product.create({
+          data: {
+            name: body.name,
+            description: body.description,
+            price: body.price,
+            stock: body.stock,
+          },
+        });
 
-    return { product };
-  }
+        return { product };
+      }
 
   async deleteProduct({ id }: { id: number }) {
     // FRAGILE LOGIC: Try to find first, but if Prisma fails on delete,
